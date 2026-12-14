@@ -153,6 +153,26 @@ body {
     box-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
 }
 
+/* Badge Poucas Unidades */
+.badge-poucas-unidades {
+    background: linear-gradient(135deg, #DC2626 0%, #EA580C 100%);
+    color: #ffffff;
+    border: 1px solid rgba(254, 202, 202, 0.55);
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.7);
+    animation: pulse-low-stock 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse-low-stock {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(220, 38, 38, 0.65);
+    }
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.95);
+    }
+}
+
 /* Palco da Imagem com Spotlight Radial */
 .image-wrapper {
     aspect-ratio: 1 / 1;

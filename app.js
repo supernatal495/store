@@ -352,6 +352,7 @@ function carregarGaleria() {
     produtos.forEach((prod, index) => {
         const temStock = typeof prod.stock !== 'undefined' ? prod.stock : true;
         const isBrevemente = prod.brevemente === true;
+        const isPoucasUnidades = prod.poucasUnidades === true && temStock && !isBrevemente;
         const classEstoque = !temStock ? "out-of-stock pointer-events-none" : (isBrevemente ? "coming-soon" : "");
         const isPremium = prod.premium === true && temStock;
         const isNovo = prod.novo === true && temStock;
@@ -376,6 +377,11 @@ function carregarGaleria() {
             <div class="absolute top-2 left-2 bg-gradient-to-r from-gold-400 via-gold-500 to-ember-500 text-black text-[10px] sm:text-xs font-display font-bold px-2.5 py-0.5 rounded-md shadow-lg uppercase tracking-wider z-20 flex items-center gap-1">
                 <i class="fas fa-crown text-[9px]"></i> Top
             </div>` : "");
+
+        const badgePoucasUnidades = isPoucasUnidades ? `
+            <div class="absolute bottom-2 left-2 badge-poucas-unidades text-[9px] sm:text-[11px] font-display font-bold px-2 py-0.5 rounded-md uppercase tracking-wider z-20 flex items-center gap-1">
+                <i class="fas fa-exclamation-triangle text-[8px] text-yellow-200"></i> Poucas Unidades
+            </div>` : "";
 
         const zoomHint = temStock ? `
             <div class="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-black/50 border border-white/15 text-slate-300 text-[10px] flex items-center justify-center z-20 opacity-80 group-hover:opacity-100">
@@ -438,6 +444,7 @@ function carregarGaleria() {
             <div onclick="${temStock ? `abrirModal(${index})` : ''}" class="product-card ${cardClass} ${classEstoque} rounded-2xl overflow-hidden group relative flex flex-col justify-between ${temStock ? 'cursor-pointer' : ''}">
                 <div class="image-wrapper relative">
                     ${badgeTopo}
+                    ${badgePoucasUnidades}
                     ${zoomHint}
                     <img src="${pastaImagem}/${prod.imagem}" 
                          loading="${loadingAttr}" 
