@@ -379,12 +379,12 @@ function carregarGaleria() {
             </div>` : "");
 
         const badgePoucasUnidades = isPoucasUnidades ? `
-            <div class="absolute bottom-2 left-2 badge-poucas-unidades text-[9px] sm:text-[11px] font-display font-bold px-2 py-0.5 rounded-md uppercase tracking-wider z-20 flex items-center gap-1">
-                <i class="fas fa-exclamation-triangle text-[8px] text-yellow-200"></i> Poucas Unidades
+            <div class="absolute bottom-0 inset-x-0 badge-poucas-unidades text-[10px] sm:text-xs font-display font-bold py-1 px-2 uppercase tracking-[0.14em] z-30 flex items-center justify-center gap-1.5">
+                <i class="fas fa-fire-alt text-yellow-200"></i> Poucas Unidades
             </div>` : "";
 
         const zoomHint = temStock ? `
-            <div class="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-black/50 border border-white/15 text-slate-300 text-[10px] flex items-center justify-center z-20 opacity-80 group-hover:opacity-100">
+            <div class="absolute ${isPoucasUnidades ? 'top-2 right-2' : 'bottom-2 right-2'} w-6 h-6 rounded-full bg-black/50 border border-white/15 text-slate-300 text-[10px] flex items-center justify-center z-20 opacity-80 group-hover:opacity-100">
                 <i class="fas fa-expand"></i>
             </div>` : "";
 
