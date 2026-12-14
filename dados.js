@@ -21,7 +21,7 @@ const listaProdutos = [
     { id: "15", titulo: "Super Panda", desc: "48 Tiros Calibre 16", preco: "30", imagem: "15.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
     { id: "16", titulo: "Rainbow Coconut", desc: "36 Tiros Calibre 20", preco: "35", imagem: "16.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
     { id: "13", titulo: "Vampire", desc: "36 Tiros Calibre 20", preco: "30", imagem: "13.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
-    { id: "14", titulo: "Firefox", desc: "25 Tiros Calibre 20", preco: "20", imagem: "14.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
+    { id: "14", titulo: "Firefox", desc: "25 Tiros Calibre 20", preco: "20", imagem: "14.webp", premium: false, novo: true, stock: true, poucasUnidades: true },
     { id: "5", titulo: "Gunfire", desc: "100 Tiros Calibre 20", preco: "75", imagem: "4.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "3", titulo: "Mega Panda", desc: "100 Tiros Calibre 16", preco: "50", imagem: "10.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "2", titulo: "Feliz Ano Novo", desc: "36 Tiros Calibre 18", preco: "25", imagem: "2.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
