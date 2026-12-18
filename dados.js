@@ -16,18 +16,18 @@
 
 const listaProdutos = [
     // --- BATERIAS EM STOCK (NOVA CAMPANHA 2026 EM DESTAQUE NO TOPO) ---
-    { id: "11", titulo: "Devils Cry", desc: "100 Tiros Calibre 20", preco: "70", imagem: "11.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
-    { id: "12", titulo: "Clown", desc: "49 Tiros Calibre 20", preco: "35", imagem: "12.webp", premium: true, novo: true, stock: true, poucasUnidades: true },
     { id: "15", titulo: "Super Panda", desc: "48 Tiros Calibre 16", preco: "30", imagem: "15.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
     { id: "16", titulo: "Rainbow Coconut", desc: "36 Tiros Calibre 20", preco: "35", imagem: "16.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
-    { id: "13", titulo: "Vampire", desc: "36 Tiros Calibre 20", preco: "30", imagem: "13.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
-    { id: "14", titulo: "Firefox", desc: "25 Tiros Calibre 20", preco: "20", imagem: "14.webp", premium: false, novo: true, stock: true, poucasUnidades: true },
     { id: "5", titulo: "Gunfire", desc: "100 Tiros Calibre 20", preco: "75", imagem: "4.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "3", titulo: "Mega Panda", desc: "100 Tiros Calibre 16", preco: "50", imagem: "10.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "2", titulo: "Feliz Ano Novo", desc: "36 Tiros Calibre 18", preco: "25", imagem: "2.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
     { id: "8", titulo: "Happy Panda", desc: "36 Tiros Calibre 16", preco: "20", imagem: "7.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
 
     // --- BATERIAS ESGOTADAS (FIM DA LISTA) ---
+    { id: "11", titulo: "Devils Cry", desc: "100 Tiros Calibre 20", preco: "70", imagem: "11.webp", premium: true, novo: true, stock: false, poucasUnidades: false },
+    { id: "12", titulo: "Clown", desc: "49 Tiros Calibre 20", preco: "35", imagem: "12.webp", premium: true, novo: true, stock: false, poucasUnidades: false },
+    { id: "13", titulo: "Vampire", desc: "36 Tiros Calibre 20", preco: "30", imagem: "13.webp", premium: false, novo: true, stock: false, poucasUnidades: false },
+    { id: "14", titulo: "Firefox", desc: "25 Tiros Calibre 20", preco: "20", imagem: "14.webp", premium: false, novo: true, stock: false, poucasUnidades: false },
     { id: "10", titulo: "Pro", desc: "200 Tiros Calibre 20", preco: "175", imagem: "8.webp", premium: true, novo: false, stock: false, poucasUnidades: false },
 ];
 
