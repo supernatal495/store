@@ -16,10 +16,11 @@
 
 const listaProdutos = [
     // --- BATERIAS EM STOCK (NOVA CAMPANHA 2026 EM DESTAQUE NO TOPO) ---
+    { id: "17", titulo: "Agua", desc: "36 Tiros Calibre 20", preco: "30", imagem: "17.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
     { id: "15", titulo: "Super Panda", desc: "48 Tiros Calibre 16", preco: "30", imagem: "15.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
     { id: "16", titulo: "Rainbow Coconut", desc: "36 Tiros Calibre 20", preco: "35", imagem: "16.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
     { id: "5", titulo: "Gunfire", desc: "100 Tiros Calibre 20", preco: "75", imagem: "4.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
-    { id: "3", titulo: "Mega Panda", desc: "100 Tiros Calibre 16", preco: "50", imagem: "10.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
+    { id: "3", titulo: "Mega Panda", desc: "100 Tiros Calibre 16", preco: "50", imagem: "10.webp?v=20261221", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "2", titulo: "Feliz Ano Novo", desc: "36 Tiros Calibre 18", preco: "25", imagem: "2.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
     { id: "8", titulo: "Happy Panda", desc: "36 Tiros Calibre 16", preco: "20", imagem: "7.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
 
