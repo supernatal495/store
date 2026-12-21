@@ -34,14 +34,14 @@ const listaProdutos = [
 
 const listaPetardos = [
     // --- BOMBINHAS / PETARDOS EM STOCK (TOP EM DESTAQUE) ---
-    { id: "17", titulo: "Gatling", desc: "", preco: "30", imagem: "17.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
-    { id: "18", titulo: "50 Super Cebetes (Estalinhos)", desc: "50 UNIDADES", preco: "5", imagem: "18.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
+    { id: "17", titulo: "Gatling", desc: "", preco: "30", imagem: "17.webp", premium: true, novo: true, stock: true, poucasUnidades: true },
+    { id: "18", titulo: "50 Super Cebetes (Estalinhos)", desc: "50 UNIDADES", preco: "5", imagem: "18.webp", premium: false, novo: true, stock: true, poucasUnidades: true },
     { id: "13", titulo: "Petardo Artesanal Grande/Pequeno", desc: "4€ Grande | 2,50€ Pequeno", preco: "2,50 / 4", imagem: "13.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "10", titulo: "Shovien Color", desc: "12 UNIDADES", preco: "30", imagem: "10.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "11", titulo: "Mísseis de Cruzeiro", desc: "Caixa 4 UNIDADES", preco: "20", imagem: "11.webp", premium: true, novo: false, stock: true, poucasUnidades: false },
     { id: "6", titulo: "Foguete Viagem Lunar", desc: "144 UNIDADES", preco: "20", imagem: "6.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
     { id: "7", titulo: "Candelas", desc: "Candelas 12 UNIDADES", preco: "15", imagem: "7.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
-    { id: "3", titulo: "P2", desc: "Caixa P2 10 UNIDADES", preco: "10", imagem: "3.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
+    { id: "3", titulo: "P2", desc: "Caixa P2 10 UNIDADES", preco: "10", imagem: "3.webp", premium: false, novo: false, stock: true, poucasUnidades: true },
     { id: "8", titulo: "Americanos", desc: "100 UNIDADES", preco: "7,50", imagem: "8.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
     { id: "2", titulo: "25 Pk2", desc: "", preco: "6", imagem: "2.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
     { id: "1", titulo: "Traças", desc: "1 UNIDADE", preco: "1", imagem: "1.webp", premium: false, novo: false, stock: true, poucasUnidades: false },
