@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
 
     <!-- Estilos Personalizados -->
-    <link rel="stylesheet" href="style.css?v=20261227b">
+    <link rel="stylesheet" href="style.css?v=20261227c">
 
     <script>
         tailwind.config = {
@@ -246,16 +246,16 @@
 
     <!-- MODAL DE VISUALIZAÇÃO AMPLIADA (Ao tocar num produto no telemóvel) -->
     <div id="productModal" class="fixed inset-0 z-[90] bg-black/92 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="fecharModal()">
-        <div class="relative max-w-md w-full bg-dark-900 border-2 border-gold-400/60 rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(249,115,22,0.4)] transform scale-95 transition-transform duration-300" id="modalCard" onclick="event.stopPropagation()">
+        <div class="relative max-w-md w-full max-h-[90vh] flex flex-col bg-dark-900 border-2 border-gold-400/60 rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(249,115,22,0.4)] transform scale-95 transition-transform duration-300" id="modalCard" onclick="event.stopPropagation()">
             <button onclick="fecharModal()" aria-label="Fechar" class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/85 border border-white/25 text-white flex items-center justify-center hover:bg-ember-600 transition-colors">
                 <i class="fas fa-times text-base"></i>
             </button>
-            <div class="aspect-square bg-gradient-to-b from-dark-800 to-dark-950 p-6 flex items-center justify-center relative">
+            <div class="relative w-full h-[44vh] max-h-[340px] min-h-[200px] flex-shrink-0 overflow-hidden bg-gradient-to-b from-dark-800 to-dark-950">
                 <div class="modal-spotlight"></div>
                 <div id="modalStatusBadge" class="absolute top-3 left-3 z-20"></div>
-                <img id="modalImg" src="" alt="" class="max-w-full max-h-full object-contain relative z-10 drop-shadow-[0_15px_25px_rgba(0,0,0,0.85)]">
+                <img id="modalImg" src="" alt="" class="absolute inset-0 w-full h-full p-5 object-contain z-10 drop-shadow-[0_15px_25px_rgba(0,0,0,0.85)]">
             </div>
-            <div class="p-5 text-center border-t border-white/10 bg-dark-950 space-y-3">
+            <div class="p-4 sm:p-5 text-center border-t border-white/10 bg-dark-950 space-y-2.5 flex-shrink-0">
                 <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide leading-tight"></h3>
                 <div id="modalBadges" class="flex flex-wrap justify-center gap-1.5"></div>
                 <div class="inline-flex items-baseline gap-1 bg-gradient-to-r from-gold-400 to-ember-500 text-black px-8 py-2.5 rounded-2xl shadow-[0_0_28px_rgba(249,115,22,0.45)]">

@@ -220,12 +220,12 @@
 
     <!-- Modal de Zoom da Foto -->
     <div id="zoomModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="fecharZoom()">
-        <div class="relative max-w-sm w-full bg-dark-900 border-2 border-gold-400/50 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+        <div class="relative max-w-sm w-full max-h-[90vh] flex flex-col bg-dark-900 border-2 border-gold-400/50 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
             <button onclick="fecharZoom()" aria-label="Fechar" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/80 border border-white/20 text-white flex items-center justify-center">
                 <i class="fas fa-times"></i>
             </button>
-            <div class="aspect-square bg-dark-950 p-6 flex items-center justify-center">
-                <img id="zoomImg" src="" alt="" class="max-w-full max-h-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)]">
+            <div class="relative w-full h-[44vh] max-h-[320px] min-h-[200px] flex-shrink-0 overflow-hidden bg-dark-950">
+                <img id="zoomImg" src="" alt="" class="absolute inset-0 w-full h-full p-5 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)]">
             </div>
             <div class="p-4 text-center border-t border-white/10">
                 <h3 id="zoomTitle" class="font-display font-bold text-xl uppercase text-white"></h3>
