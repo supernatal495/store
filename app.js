@@ -235,6 +235,27 @@ function isModoRevendedorAtivo() {
 // ============================================================================
 // CATÁLOGO & RENDERIZAÇÃO DE PRODUTOS
 // ============================================================================
+function toggleFiltros() {
+    const panel = document.getElementById('filtrosPanel');
+    const btn = document.getElementById('btnToggleFiltros');
+    if (!panel) return;
+    const estaOculto = panel.classList.contains('hidden');
+    if (estaOculto) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        if (btn) btn.classList.add('border-gold-400', 'bg-gold-500/20');
+        setTimeout(() => document.getElementById('searchInput')?.focus(), 80);
+    } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+        if (btn) btn.classList.remove('border-gold-400', 'bg-gold-500/20');
+    }
+}
+
+function voltarAoTopo() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function mudarAba(novoTipo) {
     tipoAtual = novoTipo;
 
@@ -248,8 +269,8 @@ function mudarAba(novoTipo) {
     const btnBaterias = document.getElementById('tabBaterias');
     const btnBombinhas = document.getElementById('tabBombinhas');
 
-    const classesAtivo = 'tab-btn active-tab py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2';
-    const classesInativo = 'tab-btn py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base uppercase tracking-wider text-slate-400 hover:text-white transition-all duration-300 flex items-center justify-center gap-2';
+    const classesAtivo = 'tab-btn active-tab py-3 px-3 rounded-xl font-display font-bold text-[15px] sm:text-base uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2';
+    const classesInativo = 'tab-btn py-3 px-3 rounded-xl font-display font-bold text-[15px] sm:text-base uppercase tracking-wider text-slate-300 hover:text-white transition-all duration-300 flex items-center justify-center gap-2';
 
     if (tipoAtual === 'baterias') {
         btnBaterias.className = classesAtivo;
@@ -258,20 +279,29 @@ function mudarAba(novoTipo) {
         btnBaterias.className = classesInativo;
         btnBombinhas.className = classesAtivo;
     }
+
+    // Se o utilizador estiver já lá em baixo na página, sobe suavemente para o início do catálogo
+    const inicio = document.getElementById('catalogoInicio');
+    if (inicio) {
+        const topo = inicio.getBoundingClientRect().top + window.scrollY - 82;
+        if (window.scrollY > topo + 40) {
+            window.scrollTo({ top: Math.max(0, topo), behavior: 'smooth' });
+        }
+    }
 }
 
 function gerarSpecPills(desc) {
     if (!desc || !desc.trim()) return '';
 
     const texto = desc.trim();
-    const matchCalibre = texto.match(/^(.*?)\s*(Calibre\s*\d+)$/i);
+    const matchCalibre = texto.match(/^(.*?)\s*Calibre\s*(\d+)$/i);
 
     if (matchCalibre) {
         const parteTiros = matchCalibre[1].trim();
-        const parteCalibre = matchCalibre[2].trim();
+        const numCalibre = matchCalibre[2].trim();
         return `
-            <span class="spec-pill spec-pill-gold"><i class="fas fa-crosshairs mr-1 opacity-80"></i>${parteTiros}</span>
-            <span class="spec-pill">${parteCalibre}</span>
+            <span class="spec-pill spec-pill-gold"><i class="fas fa-crosshairs mr-1 opacity-85"></i>${parteTiros}</span>
+            <span class="spec-pill">Cal. ${numCalibre}</span>
         `;
     }
 
@@ -285,8 +315,12 @@ function carregarGaleria() {
 
     const countBat = document.getElementById('countBaterias');
     const countBomb = document.getElementById('countBombinhas');
-    if (countBat && typeof listaProdutos !== 'undefined') countBat.textContent = listaProdutos.length;
-    if (countBomb && typeof listaPetardos !== 'undefined') countBomb.textContent = listaPetardos.length;
+    if (countBat && typeof listaProdutos !== 'undefined') {
+        countBat.textContent = listaProdutos.filter(p => p.stock !== false).length;
+    }
+    if (countBomb && typeof listaPetardos !== 'undefined') {
+        countBomb.textContent = listaPetardos.filter(p => p.stock !== false).length;
+    }
 
     const produtosBase = tipoAtual === 'baterias' ? listaProdutos : listaPetardos;
     const pastaImagem = tipoAtual === 'baterias' ? 'baterias' : 'petardo';
@@ -359,13 +393,18 @@ function carregarGaleria() {
 
         if (!temStock && !separadorEsgotadosInserido) {
             separadorEsgotadosInserido = true;
+            const totalEsgotados = produtos.filter(p => p.stock === false).length;
             html += `
-                <div class="col-span-full flex items-center gap-3 mt-6 mb-1">
-                    <div class="h-px bg-white/10 flex-grow"></div>
-                    <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-slate-500 px-3 py-1 rounded-full border border-white/10 bg-dark-900/80">
-                        Produtos Esgotados
-                    </span>
-                    <div class="h-px bg-white/10 flex-grow"></div>
+                <div class="col-span-full mt-7 mb-2 text-center">
+                    <div class="flex items-center gap-3">
+                        <div class="h-px bg-red-500/30 flex-grow"></div>
+                        <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.18em] text-red-400 px-3.5 py-1.5 rounded-full border border-red-500/40 bg-red-950/40 flex items-center gap-1.5">
+                            <i class="fas fa-fire-flame-curved text-ember-500"></i>
+                            Já Esgotados (${totalEsgotados})
+                        </span>
+                        <div class="h-px bg-red-500/30 flex-grow"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1.5 font-medium">Estes já voaram — garante os disponíveis acima antes que acabem!</p>
                 </div>
             `;
         }
@@ -431,11 +470,11 @@ function carregarGaleria() {
                 </div>
             `;
         } else {
-            const labelEstado = !temStock ? 'Indisponível' : (isBrevemente ? 'Brevemente' : 'Preço');
+            const labelEstado = !temStock ? 'Esgotado' : (isBrevemente ? 'Brevemente' : 'Preço');
             blocoPrecoHtml = `
-                <div class="price-box rounded-xl py-1.5 px-3 flex items-center justify-between">
-                    <span class="text-[10px] sm:text-xs uppercase tracking-wider font-bold ${(isPremium || isNovo) ? 'text-black/75' : 'text-slate-400'}">${labelEstado}</span>
-                    <span class="font-display font-bold text-xl sm:text-2xl leading-none ${priceColor}">${prod.preco}<span class="text-xs sm:text-sm align-top ml-0.5 ${euroColor}">€</span></span>
+                <div class="price-box rounded-xl py-2 px-3 flex items-center justify-between">
+                    <span class="text-[11px] sm:text-xs uppercase tracking-wider font-bold ${(isPremium || isNovo) ? 'text-black/80' : 'text-slate-300'}">${labelEstado}</span>
+                    <span class="font-display font-bold text-2xl sm:text-2xl leading-none ${priceColor}">${prod.preco}<span class="text-sm align-top ml-0.5 ${euroColor}">€</span></span>
                 </div>
             `;
         }
@@ -455,8 +494,8 @@ function carregarGaleria() {
 
                 <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-2.5">
                     <div>
-                        <h3 class="font-display font-bold text-base sm:text-xl uppercase tracking-wide ${titleColor} leading-tight line-clamp-2">${prod.titulo}</h3>
-                        ${pillsHtml ? `<div class="flex flex-wrap gap-1 mt-1.5">${pillsHtml}</div>` : `<div class="h-4"></div>`}
+                        <h3 class="font-display font-bold text-[17px] sm:text-xl uppercase tracking-wide ${titleColor} leading-tight line-clamp-2">${prod.titulo}</h3>
+                        ${pillsHtml ? `<div class="flex flex-wrap gap-1.5 mt-2">${pillsHtml}</div>` : `<div class="h-3"></div>`}
                     </div>
 
                     ${blocoPrecoHtml}
@@ -491,11 +530,10 @@ function atualizarUISessao() {
         if (banner) banner.classList.add('hidden');
         if (navArea) {
             navArea.innerHTML = `
-                <button onclick="abrirModalLogin()"
-                    class="flex items-center gap-1.5 bg-gradient-to-r from-dark-800 to-dark-900 hover:from-gold-500/20 hover:to-ember-600/20 border border-gold-400/40 px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.2)] transition-all">
-                    <i class="fas fa-user-lock text-gold-400 text-xs"></i>
-                    <span class="font-display text-[11px] sm:text-xs font-bold tracking-wider uppercase text-gold-300">Área Revenda</span>
-                </button>
+                <span class="inline-flex items-center gap-1.5 bg-gold-500/15 border border-gold-400/40 px-3 py-1 rounded-full">
+                    <i class="fas fa-fire text-ember-500 text-xs"></i>
+                    <span class="font-display text-[11px] sm:text-xs font-bold tracking-wider uppercase text-gold-300">2026</span>
+                </span>
             `;
         }
         atualizarBarraCarrinho();
@@ -1098,6 +1136,7 @@ function abrirModal(index) {
     const img = document.getElementById('modalImg');
     const title = document.getElementById('modalTitle');
     const badges = document.getElementById('modalBadges');
+    const statusBadge = document.getElementById('modalStatusBadge');
     const price = document.getElementById('modalPrice');
 
     const fallbackPng = prod.imagem.replace('.webp', '.png');
@@ -1115,6 +1154,16 @@ function abrirModal(index) {
     const precoMostrar = isModoRevendedorAtivo() ? formatarMoeda(calcularPrecoRevendedor(prod.preco)) : prod.preco;
     price.textContent = precoMostrar;
     badges.innerHTML = gerarSpecPills(prod.desc);
+
+    if (statusBadge) {
+        if (prod.poucasUnidades === true && prod.stock !== false) {
+            statusBadge.innerHTML = `<span class="badge-poucas-unidades text-[11px] font-display font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5"><i class="fas fa-fire-alt text-yellow-200"></i> Poucas Unidades</span>`;
+        } else if (prod.novo === true) {
+            statusBadge.innerHTML = `<span class="badge-novo-2026 text-[11px] font-display font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1"><i class="fas fa-fire text-yellow-200"></i> Novo 2026</span>`;
+        } else {
+            statusBadge.innerHTML = '';
+        }
+    }
 
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -1140,9 +1189,10 @@ function fecharModal() {
 }
 
 // ============================================================================
-// BRASAS / FAÍSCAS EM CANVAS (60FPS)
+// BRASAS / FAÍSCAS EM CANVAS (Otimizado para Mobile)
 // ============================================================================
 function iniciarBrasasFundo() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.getElementById('ember-canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -1156,20 +1206,26 @@ function iniciarBrasasFundo() {
     }, { passive: true });
 
     const isMobile = w < 768;
-    const total = isMobile ? 26 : 50;
+    const total = isMobile ? 18 : 45;
     const cores = ['#FACC15', '#F97316', '#EF4444', '#FEF08A'];
 
     const brasas = Array.from({ length: total }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1 + Math.random() * 2.4,
-        vy: 0.4 + Math.random() * 0.9,
-        vx: (Math.random() - 0.5) * 0.45,
-        alpha: 0.25 + Math.random() * 0.65,
+        r: 1 + Math.random() * 2.2,
+        vy: 0.4 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: 0.25 + Math.random() * 0.6,
         cor: cores[Math.floor(Math.random() * cores.length)]
     }));
 
+    let frame = 0;
     function animar() {
+        frame++;
+        if (isMobile && frame % 2 !== 0) {
+            requestAnimationFrame(animar);
+            return;
+        }
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < brasas.length; i++) {
             const b = brasas[i];
@@ -1193,9 +1249,29 @@ function iniciarBrasasFundo() {
     animar();
 }
 
+function iniciarBotaoTopo() {
+    const btn = document.getElementById('btnScrollTop');
+    if (!btn) return;
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 450 && !isModoRevendedorAtivo()) {
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+        } else {
+            btn.classList.add('hidden');
+            btn.classList.remove('flex');
+        }
+    }, { passive: true });
+}
+
+// Fechar modal com tecla Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharModal();
+});
+
 // Inicialização imediata
 document.addEventListener('DOMContentLoaded', () => {
     carregarSessaoGuardada();
     carregarGaleria();
     iniciarBrasasFundo();
+    iniciarBotaoTopo();
 });

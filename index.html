@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
 
     <!-- Estilos Personalizados -->
-    <link rel="stylesheet" href="style.css?v=20261214">
+    <link rel="stylesheet" href="style.css?v=20261227b">
 
     <script>
         tailwind.config = {
@@ -88,49 +88,48 @@
                 </div>
             </div>
 
-            <!-- Controlo de Área de Revendedor / Gestão -->
+            <!-- Controlo de Área de Revendedor / Gestão (visível no topo apenas quando logado) -->
             <div id="navAuthArea" class="flex items-center gap-1.5 sm:gap-2">
-                <button onclick="abrirModalLogin()"
-                    class="flex items-center gap-1.5 bg-gradient-to-r from-dark-800 to-dark-900 hover:from-gold-500/20 hover:to-ember-600/20 border border-gold-400/40 px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.2)] transition-all">
-                    <i class="fas fa-user-lock text-gold-400 text-xs"></i>
-                    <span class="font-display text-[11px] sm:text-xs font-bold tracking-wider uppercase text-gold-300">Área Revenda</span>
-                </button>
+                <span class="inline-flex items-center gap-1.5 bg-gold-500/15 border border-gold-400/40 px-3 py-1 rounded-full">
+                    <i class="fas fa-fire text-ember-500 text-xs"></i>
+                    <span class="font-display text-[11px] sm:text-xs font-bold tracking-wider uppercase text-gold-300">2026</span>
+                </span>
             </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION ESTRONDOSO -->
-    <header class="relative z-10 pt-28 pb-4 sm:pt-36 sm:pb-8 px-3 sm:px-4 text-center overflow-hidden">
+    <!-- HERO SECTION ESTRONDOSO (Compacto em Mobile para mostrar logo produtos) -->
+    <header class="relative z-10 pt-[88px] pb-3 sm:pt-32 sm:pb-6 px-3 sm:px-4 text-center overflow-hidden">
         <!-- Luzes de Palco Traseiras -->
         <div class="hero-spotlight"></div>
 
         <!-- BANNER DE IMPACTO: NOVA CAMPANHA 2026 -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full campaign-hero-badge mb-3">
-            <i class="fas fa-fire-flame-curved text-yellow-200 animate-bounce"></i>
-            <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.22em] text-white">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full campaign-hero-badge mb-2 sm:mb-3">
+            <i class="fas fa-fire-flame-curved text-yellow-200"></i>
+            <span class="font-display font-bold text-[11px] sm:text-sm uppercase tracking-[0.18em] text-white">
                 NOVA CAMPANHA 2026
             </span>
-            <i class="fas fa-bolt text-yellow-200 animate-pulse"></i>
+            <i class="fas fa-bolt text-yellow-200"></i>
         </div>
 
         <!-- Título Monumental -->
-        <h1 class="font-display font-bold text-5xl sm:text-7xl md:text-8xl uppercase tracking-wider leading-none mb-3 relative">
+        <h1 class="font-display font-bold text-5xl sm:text-7xl md:text-8xl uppercase tracking-wider leading-none mb-2 sm:mb-3 relative">
             <span class="text-white drop-shadow-[0_4px_25px_rgba(255,255,255,0.25)]">GALO</span><span class="hero-fire-text">FIRE</span>
         </h1>
 
         <!-- Slogan Explosivo -->
         <div class="max-w-xl mx-auto">
-            <p class="text-slate-100 text-sm sm:text-xl md:text-2xl font-bold px-4 py-2 rounded-2xl bg-gradient-to-r from-black/70 via-ember-700/25 to-black/70 border border-gold-400/30 shadow-[0_0_25px_rgba(234,88,12,0.2)] backdrop-blur-sm">
-                <i class="fas fa-explosion text-gold-400 mr-1.5 animate-pulse"></i>
+            <p class="text-slate-100 text-sm sm:text-xl md:text-2xl font-bold px-3.5 py-1.5 sm:py-2 rounded-2xl bg-gradient-to-r from-black/70 via-ember-700/25 to-black/70 border border-gold-400/30 shadow-[0_0_25px_rgba(234,88,12,0.2)] backdrop-blur-sm">
+                <i class="fas fa-explosion text-gold-400 mr-1.5"></i>
                 <span class="italic text-gold-300">"Barcelos tem o Galo, nós tratamos do estalo!"</span>
             </p>
         </div>
 
-        <!-- AVISO PULSANTE: STOCK LIMITADO / RESERVAR COM ANTECEDÊNCIA -->
-        <div class="max-w-lg mx-auto mt-3">
-            <div class="stock-alert-banner rounded-2xl px-4 py-2.5 flex items-center justify-center gap-2.5 text-center">
+        <!-- AVISO DE DESTAQUE: STOCK LIMITADO / RESERVAR COM ANTECEDÊNCIA -->
+        <div class="max-w-lg mx-auto mt-2.5">
+            <div class="stock-alert-banner rounded-2xl px-3.5 py-2 flex items-center justify-center gap-2 text-center">
                 <span class="relative flex h-2.5 w-2.5 flex-shrink-0">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-90"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-85"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
                 </span>
                 <p class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-white leading-snug">
@@ -158,46 +157,60 @@
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
-    <main class="relative z-10 container mx-auto px-3 sm:px-4 pb-28 flex-grow">
+    <main id="catalogoInicio" class="relative z-10 container mx-auto px-3 sm:px-4 pb-24 flex-grow">
 
-        <!-- BARRA DE COMANDO STICKY (Abas + Filtros Rápidos) -->
+        <!-- BARRA DE COMANDO STICKY (Apenas as 2 Abas Grandes para máximo espaço no ecrã) -->
         <div class="sticky top-[74px] sm:top-[80px] z-40 py-2 -mx-3 px-3 sm:mx-0 sm:px-0 bg-gradient-to-b from-dark-950 via-dark-950/95 to-transparent backdrop-blur-md">
-            <div class="max-w-lg mx-auto flex flex-col gap-2">
+            <div class="max-w-lg mx-auto">
                 <!-- Seletor de Categorias Principal -->
                 <div class="cyber-tabs p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 relative">
                     <button onclick="mudarAba('baterias')" id="tabBaterias"
-                        class="tab-btn active-tab py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
+                        class="tab-btn active-tab py-3 px-3 rounded-xl font-display font-bold text-[15px] sm:text-base uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2">
                         <i class="fas fa-fire"></i>
                         <span>Baterias</span>
-                        <span id="countBaterias" class="tab-badge">14</span>
+                        <span id="countBaterias" class="tab-badge">7</span>
                     </button>
                     <button onclick="mudarAba('bombinhas')" id="tabBombinhas"
-                        class="tab-btn py-2.5 px-3 rounded-xl font-display font-bold text-sm sm:text-base uppercase tracking-wider text-slate-400 hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
+                        class="tab-btn py-3 px-3 rounded-xl font-display font-bold text-[15px] sm:text-base uppercase tracking-wider text-slate-300 hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
                         <i class="fas fa-bomb"></i>
                         <span>Bombinhas</span>
-                        <span id="countBombinhas" class="tab-badge">16</span>
+                        <span id="countBombinhas" class="tab-badge">7</span>
                     </button>
-                </div>
-
-                <!-- Barra de Pesquisa & Ordenação Rápida -->
-                <div class="flex items-center gap-2">
-                    <div class="relative flex-grow">
-                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-400/70 text-xs"></i>
-                        <input id="searchInput" type="search" oninput="carregarGaleria()" placeholder="Procurar bateria, tiros ou calibre..."
-                            class="w-full bg-dark-900/95 border border-white/15 focus:border-gold-400 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition-colors">
-                    </div>
-                    <select id="sortSelect" onchange="carregarGaleria()" aria-label="Ordenar por"
-                        class="bg-dark-900/95 border border-gold-400/30 focus:border-gold-400 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-gold-400 font-bold outline-none cursor-pointer">
-                        <option value="destaque">🔥 Campanha 2026</option>
-                        <option value="menor">💶 Preço: Menor</option>
-                        <option value="maior">💎 Preço: Maior</option>
-                    </select>
                 </div>
             </div>
         </div>
 
+        <!-- Barra de Ajuda + Pesquisa/Ordenação (Não-sticky para não tapar os produtos no scroll) -->
+        <div class="max-w-lg mx-auto mt-1.5 mb-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2 px-1">
+                <p class="text-xs sm:text-sm text-slate-300 font-medium flex items-center gap-1.5">
+                    <i class="fas fa-hand-pointer text-gold-400"></i>
+                    <span>Toca num produto para ver maior</span>
+                </p>
+                <button type="button" onclick="toggleFiltros()" id="btnToggleFiltros"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-300 bg-dark-900/90 border border-gold-400/35 hover:border-gold-400 px-3 py-1.5 rounded-xl transition-colors">
+                    <i class="fas fa-sliders-h text-[11px]"></i>
+                    <span>Filtrar</span>
+                </button>
+            </div>
+
+            <div id="filtrosPanel" class="hidden items-center gap-2">
+                <div class="relative flex-grow">
+                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-400/70 text-xs"></i>
+                    <input id="searchInput" type="search" oninput="carregarGaleria()" placeholder="Procurar nome, tiros ou preço..."
+                        class="w-full bg-dark-900/95 border border-white/15 focus:border-gold-400 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-slate-400 outline-none transition-colors">
+                </div>
+                <select id="sortSelect" onchange="carregarGaleria()" aria-label="Ordenar por"
+                    class="bg-dark-900/95 border border-gold-400/30 focus:border-gold-400 rounded-xl px-2.5 py-2.5 text-xs sm:text-sm text-gold-400 font-bold outline-none cursor-pointer">
+                    <option value="destaque">🔥 Destaques</option>
+                    <option value="menor">💶 Mais barato</option>
+                    <option value="maior">💎 Mais caro</option>
+                </select>
+            </div>
+        </div>
+
         <!-- GRELHA DE PRODUTOS (2 Colunas em Mobile, 3 em Laptop, 4 em Desktop) -->
-        <div id="galleryContainer" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6 mt-3">
+        <div id="galleryContainer" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
         </div>
 
         <!-- Loading Inicial -->
@@ -232,22 +245,28 @@
     </div>
 
     <!-- MODAL DE VISUALIZAÇÃO AMPLIADA (Ao tocar num produto no telemóvel) -->
-    <div id="productModal" class="fixed inset-0 z-[90] bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="fecharModal()">
-        <div class="relative max-w-md w-full bg-dark-900 border-2 border-gold-400/50 rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(249,115,22,0.35)] transform scale-95 transition-transform duration-300" id="modalCard" onclick="event.stopPropagation()">
-            <button onclick="fecharModal()" aria-label="Fechar" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-black/80 border border-white/20 text-white flex items-center justify-center hover:bg-ember-600 transition-colors">
-                <i class="fas fa-times"></i>
+    <div id="productModal" class="fixed inset-0 z-[90] bg-black/92 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="fecharModal()">
+        <div class="relative max-w-md w-full bg-dark-900 border-2 border-gold-400/60 rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(249,115,22,0.4)] transform scale-95 transition-transform duration-300" id="modalCard" onclick="event.stopPropagation()">
+            <button onclick="fecharModal()" aria-label="Fechar" class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/85 border border-white/25 text-white flex items-center justify-center hover:bg-ember-600 transition-colors">
+                <i class="fas fa-times text-base"></i>
             </button>
             <div class="aspect-square bg-gradient-to-b from-dark-800 to-dark-950 p-6 flex items-center justify-center relative">
                 <div class="modal-spotlight"></div>
+                <div id="modalStatusBadge" class="absolute top-3 left-3 z-20"></div>
                 <img id="modalImg" src="" alt="" class="max-w-full max-h-full object-contain relative z-10 drop-shadow-[0_15px_25px_rgba(0,0,0,0.85)]">
             </div>
-            <div class="p-5 text-center border-t border-white/10 bg-dark-950">
-                <div id="modalBadges" class="flex flex-wrap justify-center gap-1.5 mb-2"></div>
-                <h3 id="modalTitle" class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-1"></h3>
-                <div class="mt-3 inline-flex items-baseline gap-1 bg-gradient-to-r from-gold-400 to-ember-500 text-black px-7 py-2 rounded-2xl shadow-[0_0_25px_rgba(249,115,22,0.4)]">
-                    <span id="modalPrice" class="font-display font-bold text-3xl"></span>
-                    <span class="font-display font-bold text-xl">€</span>
+            <div class="p-5 text-center border-t border-white/10 bg-dark-950 space-y-3">
+                <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide leading-tight"></h3>
+                <div id="modalBadges" class="flex flex-wrap justify-center gap-1.5"></div>
+                <div class="inline-flex items-baseline gap-1 bg-gradient-to-r from-gold-400 to-ember-500 text-black px-8 py-2.5 rounded-2xl shadow-[0_0_28px_rgba(249,115,22,0.45)]">
+                    <span id="modalPrice" class="font-display font-bold text-4xl leading-none"></span>
+                    <span class="font-display font-bold text-2xl leading-none">€</span>
                 </div>
+                <button type="button" onclick="fecharModal()"
+                    class="w-full mt-2 py-3 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 border border-white/20 text-white font-display font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+                    <i class="fas fa-arrow-left text-xs text-gold-400"></i>
+                    <span>Voltar ao Catálogo</span>
+                </button>
             </div>
         </div>
     </div>
@@ -503,14 +522,28 @@
         </div>
     </div>
 
+    <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO (Aparece ao descer na lista) -->
+    <button id="btnScrollTop" type="button" onclick="voltarAoTopo()" aria-label="Voltar ao topo"
+        class="fixed bottom-5 right-4 z-40 hidden items-center gap-1.5 bg-gradient-to-r from-gold-400 to-ember-500 text-black font-display font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-full shadow-[0_8px_28px_rgba(249,115,22,0.55)] active:scale-95 transition-all">
+        <i class="fas fa-arrow-up"></i>
+        <span>Topo</span>
+    </button>
+
     <!-- RODAPÉ -->
-    <footer class="relative z-10 border-t border-gold-400/20 py-8 text-center bg-dark-950/95">
-        <p class="font-display font-bold text-sm tracking-[0.25em] uppercase text-gold-400 mb-1">🔥 GALOFIRE • NOVA CAMPANHA 2026 🔥</p>
+    <footer class="relative z-10 border-t border-gold-400/20 py-8 px-4 text-center bg-dark-950/95 space-y-3">
+        <p class="font-display font-bold text-sm tracking-[0.25em] uppercase text-gold-400">🔥 GALOFIRE • NOVA CAMPANHA 2026 🔥</p>
         <p class="text-slate-500 text-xs">© 2026 GaloFire Barcelos. Todos os direitos reservados.</p>
+        <div class="pt-1">
+            <button type="button" onclick="abrirModalLogin()"
+                class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 hover:text-gold-300 border border-white/10 hover:border-gold-400/40 bg-white/5 px-3.5 py-2 rounded-full transition-colors">
+                <i class="fas fa-user-lock text-gold-400/80 text-[10px]"></i>
+                <span>Área Reservada (Revendedores)</span>
+            </button>
+        </div>
     </footer>
 
     <script src="dados.js?v=20261227" defer></script>
-    <script src="app.js?v=20261218" defer></script>
+    <script src="app.js?v=20261227b" defer></script>
 </body>
 
 </html>
