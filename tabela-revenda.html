@@ -478,6 +478,10 @@
             }
         }
 
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) window.location.reload();
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             if (sessionStorage.getItem(ACCESS_KEY) === '1') {
                 mostrarConteudoProtegido();

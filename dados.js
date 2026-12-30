@@ -14,6 +14,8 @@
  * - poucasUnidades: true = Selo "Poucas Unidades"
  */
 
+const CATALOGO_VERSAO = "20261230b";
+
 const listaProdutos = [
     // --- BATERIAS EM STOCK (NOVA CAMPANHA 2026 EM DESTAQUE NO TOPO) ---
     { id: "18", titulo: "Caramba", desc: "90 Tiros Calibre 16", preco: "55", imagem: "18.webp", premium: true, novo: true, stock: true, poucasUnidades: false },

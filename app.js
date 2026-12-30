@@ -1263,6 +1263,74 @@ function iniciarBotaoTopo() {
     }, { passive: true });
 }
 
+// ============================================================================
+// CONTROLO ANTI-CACHE (Força dados sempre atualizados sem cache no browser)
+// ============================================================================
+let textoDadosInicial = null;
+let ultimaVerificacaoCache = 0;
+
+function podeRecarregarAutomaticamente() {
+    if (Object.keys(carrinho || {}).length > 0) return false;
+    const modais = ['loginModal', 'checkoutModal', 'adminModal'];
+    return !modais.some(id => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+    });
+}
+
+async function verificarAtualizacaoCatalogo(forcar = false) {
+    const agora = Date.now();
+    if (!forcar && agora - ultimaVerificacaoCache < 15000) return;
+    ultimaVerificacaoCache = agora;
+
+    if (!podeRecarregarAutomaticamente()) return;
+
+    try {
+        const resp = await fetch(`dados.js?_=${agora}`, {
+            cache: 'no-store',
+            headers: { 'Cache-Control': 'no-cache' }
+        });
+        if (!resp.ok) return;
+        const texto = await resp.text();
+
+        // 1) Se a versão em servidor mudou face à que está carregada em memória
+        const matchVer = texto.match(/CATALOGO_VERSAO\s*=\s*["']([^"']+)["']/);
+        const versaoServidor = matchVer ? matchVer[1] : null;
+        const versaoLocal = typeof CATALOGO_VERSAO !== 'undefined' ? CATALOGO_VERSAO : null;
+
+        if (versaoServidor && versaoLocal && versaoServidor !== versaoLocal) {
+            if (sessionStorage.getItem('gf_last_reloaded_ver') !== versaoServidor) {
+                sessionStorage.setItem('gf_last_reloaded_ver', versaoServidor);
+                window.location.reload();
+                return;
+            }
+        }
+
+        // 2) Se o utilizador regressou ao separador e dados.js foi alterado no servidor
+        if (textoDadosInicial === null) {
+            textoDadosInicial = texto;
+        } else if (texto !== textoDadosInicial) {
+            window.location.reload();
+        }
+    } catch (_) {
+        // Ignora falhas de rede pontuais
+    }
+}
+
+// Se o browser restaurar a página da memória (bfcache do Safari/Chrome mobile), recarrega
+window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+        window.location.reload();
+    }
+});
+
+// Quando o cliente volta ao separador/WhatsApp, verifica logo se há stock novo
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        verificarAtualizacaoCatalogo(true);
+    }
+});
+
 // Fechar modal com tecla Escape
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') fecharModal();
@@ -1274,4 +1342,5 @@ document.addEventListener('DOMContentLoaded', () => {
     carregarGaleria();
     iniciarBrasasFundo();
     iniciarBotaoTopo();
+    verificarAtualizacaoCatalogo(true);
 });
