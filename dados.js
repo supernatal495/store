@@ -19,12 +19,13 @@ const listaProdutos = [
     { id: "18", titulo: "Caramba", desc: "90 Tiros Calibre 16", preco: "55", imagem: "18.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
     { id: "19", titulo: "Devil", desc: "64 Tiros Calibre 20", preco: "50", imagem: "19.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
     { id: "20", titulo: "USA", desc: "80 Tiros Calibre 16", preco: "50", imagem: "20.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
-    { id: "21", titulo: "Gasman", desc: "49 Tiros Calibre 25", preco: "55", imagem: "21.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
     { id: "22", titulo: "Dragon Army", desc: "49 Tiros Calibre 20", preco: "45", imagem: "22.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
-    { id: "17", titulo: "Agua", desc: "36 Tiros Calibre 20", preco: "30", imagem: "17.webp", premium: false, novo: true, stock: true, poucasUnidades: true },
+    { id: "23", titulo: "Knight Rabbit", desc: "36 Tiros Calibre 20", preco: "35", imagem: "23.webp", premium: true, novo: true, stock: true, poucasUnidades: false },
     { id: "16", titulo: "Rainbow Coconut", desc: "36 Tiros Calibre 20", preco: "35", imagem: "16.webp", premium: false, novo: true, stock: true, poucasUnidades: false },
 
     // --- BATERIAS ESGOTADAS (FIM DA LISTA) ---
+    { id: "21", titulo: "Gasman", desc: "49 Tiros Calibre 25", preco: "55", imagem: "21.webp", premium: true, novo: true, stock: false, poucasUnidades: false },
+    { id: "17", titulo: "Agua", desc: "36 Tiros Calibre 20", preco: "30", imagem: "17.webp", premium: false, novo: true, stock: false, poucasUnidades: false },
     { id: "15", titulo: "Super Panda", desc: "48 Tiros Calibre 16", preco: "30", imagem: "15.webp", premium: false, novo: true, stock: false, poucasUnidades: false },
     { id: "5", titulo: "Gunfire", desc: "100 Tiros Calibre 20", preco: "75", imagem: "4.webp", premium: true, novo: false, stock: false, poucasUnidades: false },
     { id: "3", titulo: "Mega Panda", desc: "100 Tiros Calibre 16", preco: "50", imagem: "10.webp?v=20261221", premium: true, novo: false, stock: false, poucasUnidades: false },
